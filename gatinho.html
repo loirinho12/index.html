@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início - Mundo dos Gatos</title>
+
+  <style>
+    /* ---------- BASE ---------- */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background-color: #f4f4f4;
+    }
+
+    a { color: #0b5ed7; }
+
+    /* Garante que elementos com o atributo "hidden" sumam de verdade */
+    [hidden] { display: none !important; }
+
+    /* ---------- SKIP LINK ---------- */
+    /* Fica escondido fora da tela e aparece quando recebe foco (tecla Tab) */
+    .skip-link {
+      position: absolute;
+      top: -50px;
+      left: 10px;
+      padding: 10px 16px;
+      background: #000;
+      color: #fff;
+      border-radius: 0 0 6px 6px;
+      z-index: 100;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ---------- CABEÇALHO ---------- */
+    header {
+      background-color: #1d3557;
+      color: white;
+      padding: 20px 20px 10px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; }
+    header p { margin: 0; }
+
+    /* ---------- MENU ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: #1d3557;
+      padding: 10px 20px 14px;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    nav a:hover,
+    nav a:focus {
+      background-color: #ffd166;
+      color: #1d3557;
+    }
+    /* Página onde você está agora */
+    nav a[aria-current="page"] {
+      background-color: #e63946;
+      color: white;
+    }
+
+    /* ---------- LAYOUT: MAIN + ASIDE ---------- */
+    .conteudo {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    main { flex: 3; }
+    aside { flex: 1; }
+
+    /* ---------- SECTION, ARTICLE E ASIDE ---------- */
+    section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    article {
+      border-left: 4px solid #e63946;
+      padding-left: 14px;
+      margin-bottom: 18px;
+    }
+    article h3 { margin: 0 0 6px; }
+
+    aside {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      position: sticky;
+      top: 80px;
+    }
+
+    /* ---------- BOTÃO DA MÚSICA ---------- */
+    .botao-musica {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #e63946;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 30px;
+    }
+    .botao-musica:hover { background: #c1121f; }
+
+    /* ---------- FOCO VISÍVEL ---------- */
+    a:focus { outline: 3px solid #ffd166; outline-offset: 2px; }
+    main:focus { outline: none; }
+
+    /* ---------- RODAPÉ ---------- */
+    footer {
+      background: #1d3557;
+      color: white;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    /* ---------- CELULAR ---------- */
+    @media (max-width: 700px) {
+      .conteudo { flex-direction: column; }
+      main, aside { width: 100%; }
+      aside { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SKIP LINK: pula direto para o conteúdo principal -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <h1>Mundo dos Gatos</h1>
+    <p>Curiosidades e cuidados para quem ama gatos.</p>
+  </header>
+
+  <!-- MENU: troca de "página" sem sair deste arquivo -->
+  <nav aria-label="Navegação principal">
+    <ul>
+      <li><a href="#inicio" data-pagina="inicio">Início</a></li>
+      <li><a href="#curiosidades" data-pagina="curiosidades">Curiosidades</a></li>
+      <li><a href="#cuidados" data-pagina="cuidados">Cuidados</a></li>
+      <li><a href="#alimentacao" data-pagina="alimentacao">Alimentação</a></li>
+      <li><a href="#adocao" data-pagina="adocao">Adoção</a></li>
+    </ul>
+  </nav>
+
+  <div class="conteudo">
+
+    <main id="conteudo" tabindex="-1">
+
+      <!-- ===== PÁGINA: INÍCIO ===== -->
+      <div class="pagina" id="inicio" data-titulo="Início">
+        <section aria-labelledby="titulo-bemvindo">
+          <h2 id="titulo-bemvindo">Bem-vindo!</h2>
+          <p>Este site reúne tudo o que você precisa saber sobre gatos. Escolha um assunto abaixo ou use o menu no topo.</p>
+        </section>
+
+        <section aria-labelledby="titulo-explore">
+          <h2 id="titulo-explore">Explore o site</h2>
+          <article aria-labelledby="titulo-card-cur">
+            <h3 id="titulo-card-cur"><a href="#curiosidades">Curiosidades</a></h3>
+            <p>Fatos curiosos sobre bigodes, sono e ronronar.</p>
+          </article>
+          <article aria-labelledby="titulo-card-cui">
+            <h3 id="titulo-card-cui"><a href="#cuidados">Cuidados</a></h3>
+            <p>O que fazer para manter seu gato saudável e feliz.</p>
+          </article>
+          <article aria-labelledby="titulo-card-ali">
+            <h3 id="titulo-card-ali"><a href="#alimentacao">Alimentação</a></h3>
+            <p>Qual ração escolher e o que nunca oferecer.</p>
+          </article>
+          <article aria-labelledby="titulo-card-ado">
+            <h3 id="titulo-card-ado"><a href="#adocao">Adoção</a></h3>
+            <p>Como se preparar para receber um gato em casa.</p>
+          </article>
+        </section>
+      </div>
+
+      <!-- ===== PÁGINA: CURIOSIDADES ===== -->
+      <div class="pagina" id="curiosidades" data-titulo="Curiosidades" hidden>
+        <section aria-labelledby="titulo-curiosidades">
+          <h2 id="titulo-curiosidades">Curiosidades felinas</h2>
+          <article aria-labelledby="titulo-bigodes">
+            <h3 id="titulo-bigodes">Bigodes especiais</h3>
+            <p>Os bigodes ajudam os gatos a perceber o ambiente ao redor e a avaliar espaços por onde podem passar.</p>
+          </article>
+          <article aria-labelledby="titulo-cochilos">
+            <h3 id="titulo-cochilos">Grandes cochiladores</h3>
+            <p>Gatos costumam dormir por várias horas ao longo do dia, alternando períodos de descanso com momentos de atividade.</p>
+          </article>
+          <article aria-labelledby="titulo-ronronar">
+            <h3 id="titulo-ronronar">O ronronar</h3>
+            <p>O ronronar costuma indicar conforto, mas alguns gatos também ronronam quando estão com dor ou estressados.</p>
+          </article>
+        </section>
+      </div>
+
+      <!-- ===== PÁGINA: CUIDADOS ===== -->
+      <div class="pagina" id="cuidados" data-titulo="Cuidados" hidden>
+        <section aria-labelledby="titulo-cuidados">
+          <h2 id="titulo-cuidados">Cuidados importantes</h2>
+          <p>
+            Mantenha água fresca disponível, ofereça alimentação adequada e
+            consulte um veterinário regularmente. Brincadeiras e um ambiente
+            seguro também contribuem para o bem-estar do seu gato.
+          </p>
+          <ul>
+            <li>Caixa de areia sempre limpa.</li>
+            <li>Vacinas e vermífugos em dia.</li>
+            <li>Arranhador para ele gastar as unhas.</li>
+            <li>Janelas e varandas com tela de proteção.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===== PÁGINA: ALIMENTAÇÃO ===== -->
+      <div class="pagina" id="alimentacao" data-titulo="Alimentação" hidden>
+        <section aria-labelledby="titulo-alimentacao">
+          <h2 id="titulo-alimentacao">Alimentação</h2>
+          <article aria-labelledby="titulo-racao">
+            <h3 id="titulo-racao">Ração adequada</h3>
+            <p>Escolha uma ração própria para gatos e para a idade do seu animal (filhote, adulto ou idoso). Seu veterinário pode indicar a melhor.</p>
+          </article>
+          <article aria-labelledby="titulo-proibidos">
+            <h3 id="titulo-proibidos">Alimentos que fazem mal</h3>
+            <p>Chocolate, cebola, alho e uva são prejudiciais aos gatos e devem ficar longe do alcance deles.</p>
+          </article>
+        </section>
+      </div>
+
+      <!-- ===== PÁGINA: ADOÇÃO ===== -->
+      <div class="pagina" id="adocao" data-titulo="Adoção" hidden>
+        <section aria-labelledby="titulo-adocao">
+          <h2 id="titulo-adocao">Adote com responsabilidade</h2>
+          <p>
+            A adoção é um compromisso para toda a vida. Antes de acolher um gato,
+            prepare um espaço seguro e considere os cuidados que ele vai precisar.
+          </p>
+        </section>
+
+        <section aria-labelledby="titulo-preparar">
+          <h2 id="titulo-preparar">Antes de adotar</h2>
+          <article aria-labelledby="titulo-espaco">
+            <h3 id="titulo-espaco">Prepare o espaço</h3>
+            <p>Tenha caixa de areia, comedouro, bebedouro, arranhador e um cantinho tranquilo para ele descansar.</p>
+          </article>
+          <article aria-labelledby="titulo-familia">
+            <h3 id="titulo-familia">Converse com a família</h3>
+            <p>Todos na casa precisam estar de acordo e preparados para dividir os cuidados.</p>
+          </article>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- ASIDE: música, sempre visível em todas as "páginas" -->
+    <aside aria-labelledby="titulo-musica">
+      <h2 id="titulo-musica">Ouvir música enquanto lê</h2>
+      <p>Aperte o botão para ouvir TOKIODK - DESFILE BÉLICO. A música abre em outra aba e continua tocando enquanto você navega pelo site.</p>
+      <p>
+        <a class="botao-musica" href="https://youtu.be/7xfJElLxiOw?si=Y3P1Q_52FU9zRBFl" target="_blank" rel="noopener">
+          Ouvir música (abre em nova aba)
+        </a>
+      </p>
+    </aside>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Mundo dos Gatos</p>
+  </footer>
+
+  <script>
+    // Mostra só a "página" escolhida no menu e esconde as outras
+    function mostrarPagina() {
+      var id = location.hash.replace("#", "") || "inicio";
+      var pagina = document.getElementById(id);
+
+      // O skip link usa #conteudo: nesse caso, não troca de página
+      if (id === "conteudo") { return; }
+
+      // Se o endereço não for de uma página, volta para o início
+      if (!pagina || !pagina.classList.contains("pagina")) {
+        id = "inicio";
+        pagina = document.getElementById("inicio");
+      }
+
+      document.querySelectorAll(".pagina").forEach(function (p) {
+        p.hidden = (p.id !== id);
+      });
+
+      // Marca no menu a página atual (leitores de tela anunciam "página atual")
+      document.querySelectorAll("nav a").forEach(function (a) {
+        if (a.dataset.pagina === id) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+
+      document.title = pagina.dataset.titulo + " - Mundo dos Gatos";
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", mostrarPagina);
+    mostrarPagina();
+  </script>
+
+</body>
+</html>
